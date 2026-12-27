@@ -58,7 +58,7 @@ table direction alone when the columns were already reversed by hand.
 |---|---|
 | Title, body text | Right edge, right-aligned |
 | Bullets and numbers | Marker on the right of the text |
-| Icon or number badge beside text | Right of the text |
+| Symbol or number badge beside text | Right of the text |
 | Text + visual split | Text right, visual left |
 | Columns, cards, steps | First item rightmost, last leftmost |
 | Process arrows, chevrons, timelines | Flow right to left, arrows point left |

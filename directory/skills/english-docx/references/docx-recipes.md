@@ -9,7 +9,7 @@ One file, `<scratch>/build.py`, that reads the markdown, walks it line by line i
 - `#` title, `##`/`###`/`####` headings.
 - Pipe tables (header line, then a `|---|` line), `- ` / `1. ` lists (indent 2 spaces = one level), `> ` quotes as plain paragraphs, fenced code as a Consolas 10 paragraph.
 - Display math: `$$…$$` (may span lines), `\[…\]`, a line that is only `$…$`.
-- Pictures: `![alt](path)` lines and the export's `[image: alt]` / `[embedded content: caption]` placeholders, filled in order from `images.json`.
+- Pictures: markdown image lines and the export's `[image: alt]` / `[embedded content: caption]` placeholders, filled in order from `images.json`.
 - Inline `**bold**`, `*italic*`, `` `code` ``, `[text](url)` (keep the text); unescape `\* \_ \[ \] \# \- \.`.
 - A paragraph is consecutive non-blank lines joined by spaces. `---` is a page break. The `date · @name` line right under the `#` title is dropped.
 

@@ -74,4 +74,4 @@ The file leaves the builder ready to hand over; nothing is cleaned afterwards. E
 
 ## Writing the markdown (direct route)
 
-Plain markdown. For the cover, put its lines before the first `##`, top to bottom: institution lines, `# Title`, `**Label:** value` fields, a closing date line. Then `#` title, `##`/`###` sections, pipe tables with a caption line above, `-` and `1.` lists, `$$…$$` equations, `![alt](/abs/path.png)` pictures. Write the sections the user asked for, in full prose; no filler headings. A field the user has not given keeps its label with an empty value (`Student:`).
+Plain markdown. For the cover, put its lines before the first `##`, top to bottom: institution lines, `# Title`, `**Label:** value` fields, a closing date line. Then `#` title, `##`/`###` sections, pipe tables with a caption line above, `-` and `1.` lists, `$$…$$` equations, standard markdown image lines with an absolute path for pictures. Write the sections the user asked for, in full prose; no filler headings. A field the user has not given keeps its label with an empty value (`Student:`).

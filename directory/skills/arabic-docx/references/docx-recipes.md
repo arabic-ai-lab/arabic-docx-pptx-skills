@@ -9,7 +9,7 @@ One file, `<scratch>/build.py`, that reads the markdown, walks it line by line i
 - `#` title, `##`/`###`/`####` headings; a `## صفحة الغلاف` (or `الغلاف`, `Cover Page`, `Title Page`) heading is dropped and its content joins the cover.
 - Pipe tables (header line, then a `|---|` line), `- ` / `1. ` lists (indent 2 spaces = one level), `> ` quotes as plain paragraphs, fenced code as a left-to-right Consolas 10 paragraph.
 - Display math: `$$…$$` (may span lines), `\[…\]`, a line that is only `$…$`, and a bare formula line (no Arabic, `symbol = numbers/symbols/operators`, e.g. `Z = 3.3X_1 + 1.2X_2`).
-- Pictures: `![alt](path)` lines, and the export's `&#91;image: alt\]` / `&#91;embedded content: caption\]` placeholders, filled in order from `images.json`.
+- Pictures: markdown image lines and the export's `&#91;image: alt\]` / `&#91;embedded content: caption\]` placeholders, filled in order from `images.json`.
 - Inline `**bold**`, `*italic*`, `` `code` ``, `[text](url)` (keep the text); unescape `\* \_ \[ \] \# \- \.`.
 - A paragraph is consecutive non-blank lines joined by spaces, except on the cover, where each line is its own paragraph.
 - `---` is a page break. The `date · @name` line right under the `#` title is dropped.
