@@ -1,0 +1,32 @@
+{
+  "name": "arabic-docx-pptx",
+  "version": "1.6.0",
+  "displayName": "Arabic Word & PowerPoint (RTL)",
+  "description": "Arabic right-to-left Word and PowerPoint files that open correct: Word reports in a Saudi thesis house style (cover, contents, equations, tables) from a Claude Doc or written directly, plain English Word files (APA only on request), and Arabic decks with correct direction, punctuation and numbering.",
+  "author": {
+    "name": "Dawood Saleh",
+    "email": "eng.dawoodsaleh@gmail.com",
+    "url": "https://github.com/EngDawood"
+  },
+  "homepage": "https://github.com/arabic-ai-lab/arabic-docx-pptx-skills",
+  "repository": "https://github.com/arabic-ai-lab/arabic-docx-pptx-skills",
+  "license": "MIT",
+  "keywords": [
+    "arabic",
+    "rtl",
+    "right-to-left",
+    "docx",
+    "word",
+    "pptx",
+    "powerpoint",
+    "report",
+    "thesis",
+    "apa",
+    "saudi",
+    "عربي",
+    "وورد",
+    "بوربوينت",
+    "تقرير",
+    "عرض تقديمي"
+  ]
+}
