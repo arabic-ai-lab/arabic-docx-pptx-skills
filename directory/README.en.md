@@ -30,7 +30,7 @@ https://claude.ai/directory
 ## What the plugin runs
 
 - The plugin is instructions and reference text only, with no scripts. For .docx and .pptx files, Claude writes a short Python program in its working folder by the references, then runs it in the same working environment.
-- When a library is missing, Claude installs `python-docx` or `lxml` in the working environment.
+- When a library is missing, Claude installs `python-docx` or `lxml` from PyPI in the working environment.
 - To preview, it converts the file to PDF and images locally with LibreOffice and pdftoppm when they are present.
 - When converting a Claude Doc, it reads and exports the doc through the Claude Docs connector in your account.
 
