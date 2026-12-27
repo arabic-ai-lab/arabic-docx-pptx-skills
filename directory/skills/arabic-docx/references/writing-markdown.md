@@ -10,4 +10,4 @@ The builder reads plain markdown. Everything before the first real `##` is the c
   A field the user has not given keeps its label and an empty value (`**اسم المقرر:**`). Cover lines are content only: the builder adds no label, and a `## صفحة الغلاف` heading from a Claude Doc is dropped.
 - **Body**: `##` for sections (they fill the contents page), `###` for subsections, numbered `1.1` when the client numbers headings.
 - **Tables**: pipe tables, a caption line above (`جدول (1): …`), a `المصدر: …` line under one that has a source.
-- **Equations** `$$…$$`; **page break** `---`; **pictures** `![alt](/abs/path.png)`; **references** under `## المراجع`, one entry per paragraph.
+- **Equations** `$$…$$`; **page break** `---`; **pictures** as standard markdown image lines with an absolute path; **references** under `## المراجع`, one entry per paragraph.
