@@ -35,8 +35,8 @@ halves, and both are required:
 
 4. **Run the RTL pass** on the generated file. Read the *RTL pass* section of
    `references/ooxml-rtl.md` in full, then write a short Python program in the scratch folder
-   (with the lxml library; when it is missing, add it to the working environment
-   first) that applies every rule there, writes the result as a new deck file, and
+   (with the lxml library; if the working environment does not have it, tell the
+   user that lxml is required and stop) that applies every rule there, writes the result as a new deck file, and
    re-reads it. Resolve each warning by
    retyping that string in logical order in the generator source, then
    regenerate.

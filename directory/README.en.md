@@ -25,7 +25,7 @@ Category: Documents & Academic Writing.
 ## What the plugin runs
 
 - The plugin holds instructions and reference text only. To make or repair a file, Claude writes a short Python program in its working folder by the references, then runs it in the same working environment. For some formal reports it uses JavaScript instead, and a headless browser to draw charts.
-- These need libraries: `python-docx` (Word), `lxml` (PowerPoint), and `docx` (JavaScript, formal reports). When one is missing, Claude fetches it from that language's public package registry, which uses the network.
+- The programs use libraries listed under Requirements. If one is not there, Claude says which one is needed and stops.
 - To preview, it converts the file to PDF and page images locally with LibreOffice and a PDF-to-image tool when they are present.
 - When converting a Claude Doc, it reads and exports the doc through the Claude Docs connector in your account.
 
@@ -45,7 +45,9 @@ Report problems, including security concerns, at https://github.com/arabic-ai-la
 
 ## Requirements
 
-Python 3. LibreOffice is optional, for previews.
+- Python 3 with `python-docx` (Word files) and `lxml` (PowerPoint).
+- For some formal reports: JavaScript with the `docx` library, and a headless browser for charts.
+- Optional, for previews: LibreOffice and a PDF-to-image tool.
 
 ## License
 

@@ -1,6 +1,6 @@
 {
   "name": "arabic-docx-pptx",
-  "version": "1.7.2",
+  "version": "1.7.3",
   "displayName": "Arabic Word & PowerPoint by Arabic AI Lab",
   "description": "Arabic right-to-left Word and PowerPoint files that open correct: Word reports in a Saudi thesis house style (cover, contents, equations, tables) from a Claude Doc or written directly, and Arabic decks with correct direction, punctuation and numbering.",
   "author": {
