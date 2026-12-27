@@ -34,15 +34,16 @@ halves, and both are required:
    lang: 'ar-SA'` on each text call); the next step is the guarantee either way.
 
 4. **Run the RTL pass** on the generated file. Read the *RTL pass* section of
-   `references/ooxml-rtl.md` in full, then write `<scratch>/pass.py` (lxml;
-   install that library first when the import fails) that applies every rule there,
-   writes a new `deck.rtl.pptx`, and re-reads it. Resolve each warning by
+   `references/ooxml-rtl.md` in full, then write a short Python program in the scratch folder
+   (with the lxml library; when it is missing, add it to the working environment
+   first) that applies every rule there, writes the result as a new deck file, and
+   re-reads it. Resolve each warning by
    retyping that string in logical order in the generator source, then
    regenerate.
    Done when the re-check reports 0 issues and 0 warnings.
 
-5. **Review every slide.** Render (`soffice --headless --convert-to pdf`, then
-   `pdftoppm -png -r 60`), view each image, and check it against
+5. **Review every slide.** Render the deck to PDF with LibreOffice running
+   without a window, turn the pages into images of about 60 dpi, view each image, and check it against
    `references/review-checklist.md` (overflow, overlap, contrast, then the
    Arabic checks).
    Done when every slide image has been viewed and every checklist row holds.
@@ -70,10 +71,10 @@ table direction alone when the columns were already reversed by hand.
 ## Typography
 
 - **Font**: one the audience's machines have, with Arabic glyphs, set as both
-  the Latin and complex-script face. Installed with Office: Sakkal Majalla,
+  the Latin and complex-script face. Shipped with Office: Sakkal Majalla,
   Dubai, Segoe UI, Tahoma, Arial. A web font (IBM Plex Sans Arabic, Cairo,
-  Tajawal) is right only when the user confirms it is installed where the deck
-  will be shown; PowerPoint files carry no fonts, and a fallback changes every
+  Tajawal) is right only when the user confirms the machine that shows the deck
+  has it; PowerPoint files carry no fonts, and a fallback changes every
   line break.
 - **Emphasis**: bold or color. Arabic has no italic or capitals.
 - **Letter spacing**: 0. Tracking breaks the joins between letters.

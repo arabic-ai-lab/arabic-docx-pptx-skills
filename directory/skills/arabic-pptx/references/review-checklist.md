@@ -6,10 +6,8 @@ or XML), regenerate, run the RTL pass again, and render again.
 
 Adapted from the visual-review rubric of ppt-master (MIT, Hugo He).
 
-```bash
-soffice --headless --convert-to pdf deck.rtl.pptx
-pdftoppm -png -r 60 deck.rtl.pdf page
-```
+Render the deck to PDF with LibreOffice running without a window, then turn
+each page into an image of about 60 dpi.
 
 The renderer is LibreOffice. It does not mirror table columns from
 `<a:tblPr rtl="1"/>`; PowerPoint does. Judge table column order from the XML,

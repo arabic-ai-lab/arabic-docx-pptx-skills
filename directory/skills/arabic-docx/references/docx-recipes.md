@@ -1,18 +1,18 @@
 # Word recipes (python-docx + raw OOXML)
 
-How to make each house-style element in python-docx. Each rule was learned from a render that came out wrong; follow it as written. `qn` and `OxmlElement` come from `docx.oxml.ns` and `docx.oxml`. Sizes: `w:sz` and `w:szCs` are half-points (16 pt = 32).
+How to make each house-style element in python-docx. Each rule was learned from a render that came out wrong; follow it as written. `qn` and `OxmlElement` are python-docx's helpers for raw XML. Sizes: `w:sz` and `w:szCs` are half-points (16 pt = 32).
 
 ## Builder shape
 
-One file, `<scratch>/build.py`, that reads the markdown, walks it line by line into blocks, and writes the .docx. Parse:
+One Python file in the scratch folder that reads the markdown, walks it line by line into blocks, and writes the .docx. Parse:
 
 - `#` title, `##`/`###`/`####` headings; a `## صفحة الغلاف` (or `الغلاف`, `Cover Page`, `Title Page`) heading is dropped and its content joins the cover.
 - Pipe tables (header line, then a `|---|` line), `- ` / `1. ` lists (indent 2 spaces = one level), `> ` quotes as plain paragraphs, fenced code as a left-to-right Consolas 10 paragraph.
-- Display math: `$$…$$` (may span lines), `\[…\]`, a line that is only `$…$`, and a bare formula line (no Arabic, `symbol = numbers/symbols/operators`, e.g. `Z = 3.3X_1 + 1.2X_2`).
-- Pictures: markdown image lines and the export's `&#91;image: alt\]` / `&#91;embedded content: caption\]` placeholders, filled in order from `images.json`.
+- Display math: LaTeX between double dollar signs or between backslash-square-bracket delimiters (either may span lines), a line that is only one formula between single dollar signs, and a bare formula line (no Arabic, `symbol = numbers/symbols/operators`, e.g. `Z = 3.3X_1 + 1.2X_2`).
+- Pictures: markdown image lines and the export's bracketed image and embedded-content placeholder lines, filled in order from the picture list.
 - Inline `**bold**`, `*italic*`, `` `code` ``, `[text](url)` (keep the text); unescape `\* \_ \[ \] \# \- \.`.
 - A paragraph is consecutive non-blank lines joined by spaces, except on the cover, where each line is its own paragraph.
-- `---` is a page break. The `date · @name` line right under the `#` title is dropped.
+- `---` is a page break. The date and author line right under the `#` title is dropped.
 
 At the end the builder prints one summary line: `direction RTL|LTR; cover yes|no; toc yes|no; equations N; images N embedded, M missing; tables N`.
 
@@ -64,7 +64,7 @@ Everything before the first real `##` is the cover.
 - A trailing page break at the end of the cover is removed, so no blank page appears.
 - **Contents page** (when there is a cover): a page break, a centered bold title `فهرس المحتويات` (`Contents` in English) 18 pt, 12 after, then one paragraph holding a TOC field: run `<w:fldChar w:fldCharType="begin" w:dirty="true"/>`, run `<w:instrText xml:space="preserve"> TOC \o "2-3" \h \z \u </w:instrText>`, run `<w:fldChar w:fldCharType="separate"/>`, a hint run (`يُحدَّث الفهرس عند فتح الملف في Word؛ أو انقر عليه بالزر الأيمن ثم «تحديث الحقل».`, 14 pt), run `<w:fldChar w:fldCharType="end"/>`. Add `<w:updateFields w:val="true"/>` to the settings part so Word fills the contents when the file opens.
 - TOC 1–4 styles (create `toc 1`… with styleId `TOC1`… when missing): based on Normal, 14 pt, bold for levels 1–2, `w:bidi`, a right tab with dot leader at the text width in twips, 0 before / 60 twips after, start indent `(level − 2) × 400` twips.
-- Then a new section (`WD_SECTION.NEW_PAGE`) for the body. Its footer is unlinked from the previous one and holds a centered `PAGE` field (begin / instrText `PAGE` / end, 11 pt); its `w:pgNumType w:start="1"` goes right after `w:pgMar`. The cover section has no footer, so the cover and contents pages carry no number.
+- Then a new section (starting on a new page) for the body. Its footer is unlinked from the previous one and holds a centered `PAGE` field (begin / instrText `PAGE` / end, 11 pt); its `w:pgNumType w:start="1"` goes right after `w:pgMar`. The cover section has no footer, so the cover and contents pages carry no number.
 - No cover: one section, page number in the footer from page 1.
 
 ## Equations (native OMML)
@@ -80,8 +80,8 @@ A centered left-to-right paragraph (no `w:bidi`), 4 pt before and after, line 1.
 
 ## Pictures
 
-Centered paragraph, 6 before, 4 after, line 1.0, keep with next; width scaled down to the text width and the height to at most 18 cm (`run.add_picture(path, width=…)`). A chart's caption goes under it as a caption line. A missing file leaves `[صورة: alt]` as text and counts as missing.
+Centered paragraph, 6 before, 4 after, line 1.0, keep with next; width scaled down to the text width and the height to at most 18 cm (through the width argument when adding the picture to a run). A chart's caption goes under it as a caption line. A missing file leaves `[صورة: alt]` as text and counts as missing.
 
 ## Metadata and clean output
 
-Before saving: `cp = doc.core_properties`; set `author`, `last_modified_by`, `title`, `subject`, `keywords`, `comments`, `category` to `''` (python-docx's default template stamps its own name in them). Never create a comments part, `w:ins`/`w:del`, `w:vanish` or highlights. Code goes in ordinary paragraphs with no shading or borders. Headers and footers hold the page number only.
+Before saving, in the document's core properties set `author`, `last_modified_by`, `title`, `subject`, `keywords`, `comments`, `category` to `''` (python-docx's default template stamps its own name in them). Never create a comments part, `w:ins`/`w:del`, `w:vanish` or highlights. Code goes in ordinary paragraphs with no shading or borders. Headers and footers hold the page number only.

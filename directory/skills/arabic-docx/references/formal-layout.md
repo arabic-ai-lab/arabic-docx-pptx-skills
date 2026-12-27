@@ -1,6 +1,6 @@
 # Formal layout: cover page, table of contents, APA references
 
-Read this when the user wants a formal Arabic Word report ("docx فورمال", "غلاف + فهرس", "تقرير وورد رسمي", a university assignment with a cover page) and the house style is not enough. The builder already makes the cover page from everything before the first `##` (see SKILL.md, *Writing the markdown*), a contents page (a TOC field that Word fills on open), a body numbered from 1, and native Word equations; use it whenever those are all that is needed. The house style has no APA reference list for Arabic docs, no charts drawn from data, and no contents page with its page numbers already written in. For those, build the file with docx-js (the `docx` JavaScript library; install it first when it is missing, following its own instructions) from the doc's blocks, and apply the rules below. Each rule was learned from a render that came out wrong.
+Read this when the user wants a formal Arabic Word report ("docx فورمال", "غلاف + فهرس", "تقرير وورد رسمي", a university assignment with a cover page) and the house style is not enough. The builder already makes the cover page from everything before the first `##` (see `writing-markdown.md`), a contents page (a TOC field that Word fills on open), a body numbered from 1, and native Word equations; use it whenever those are all that is needed. The house style has no APA reference list for Arabic docs, no charts drawn from data, and no contents page with its page numbers already written in. For those, build the file with docx-js (the `docx` JavaScript library; when it is missing, add it to the working environment first) from the doc's blocks, and apply the rules below. Each rule was learned from a render that came out wrong.
 
 ## 1. Ask first, with defaults
 
@@ -37,7 +37,7 @@ Word and LibreOffice reorder mixed Arabic and Latin text by their own rules. The
 A TOC field with no cached entries opens blank until the reader updates fields (the builder sets `w:updateFields` so Word asks to update on open). For a file that must show entries without that step, fill it at build time.
 
 1. Build the docx with the TOC placeholder (a `w:sdt` containing the field) and convert it to PDF with LibreOffice.
-2. Find each heading's page with `pdftotext -f N -l N`. Match with exact equality on normalized lines, never `endswith` or substring: the heading "4. مقارنة مستويات العائد" matched the wrong page that way. Normalize by dropping bidi marks, keeping only Arabic letters, and folding `ا أ إ آ ل ى ي ئ ء ة ه`.
+2. Find each heading's page by extracting the text one page at a time with a PDF text tool. Match with exact equality on normalized lines, never a suffix or substring match: the heading "4. مقارنة مستويات العائد" matched the wrong page that way. Normalize by dropping bidi marks, keeping only Arabic letters, and folding `ا أ إ آ ل ى ي ئ ء ة ه`.
 3. Rewrite the content of the `w:sdtContent` as TOC1/TOC2 paragraphs, one field chain across them: `fldChar begin`, `instrText ' TOC \h \o "1-2" '`, `fldChar separate`, the entries, `fldChar end` in the last paragraph.
 4. Each entry paragraph has `<w:bidi/>` and a tab stop `w:val="right" w:leader="dot" w:pos="<text width>"`. With `left` the page number wraps to the next line.
 5. Page label = PDF page minus the number of unnumbered front pages (cover and contents), because numbering restarts at 1 in the body section.
@@ -47,7 +47,7 @@ The page numbers come from LibreOffice's layout. Tell the user: if Word paginate
 
 ## 5. Charts, formulas, references
 
-- Arabic text in matplotlib is not shaped. Draw charts as SVG, render them to PNG with Chromium (Playwright, `deviceScaleFactor: 2`), and embed the PNG. Use axis fonts of 16 px or more on a viewBox about 780 px wide, and leave room under the lowest value label so it does not touch the x axis.
+- Arabic text in matplotlib is not shaped. Draw charts as SVG, render them to PNG with a headless browser at double pixel density, and embed the PNG. Use axis fonts of 16 px or more on a viewBox about 780 px wide, and leave room under the lowest value label so it does not touch the x axis.
 - Formulas are native Word equations (OMML `m:oMathPara` in a centered LTR paragraph, Cambria Math), never images or plain text: the reader must be able to edit them in Word's equation editor. Use the OMML recipe in `docx-recipes.md`. Strip spaces from the source: literal spaces inside `m:t` render as wide gaps around `=` and `+`.
 - APA 7 reference list on a page of its own, heading "المراجع":
   - English entries are LTR paragraphs, hanging indent 720 DXA, sorted alphabetically.
@@ -65,6 +65,6 @@ Done when all of these hold on the rendered PDF:
 - No table is split across pages, no figure is clipped, no caption is separated from its table or figure.
 - Every TOC page number matches the page where the heading actually appears.
 - Signed numbers, percentages and tickers read correctly in tables and prose, and no word is reversed.
-- Every formula is an editable equation, not an image or text with `_`, `\` or `$` left in it.
+- Every formula is an editable equation, not an image or text with underscores, backslashes or dollar signs left in it.
 - The docx passes validation (open and re-save it in LibreOffice without errors).
 - The delivery message names every empty field still in the file, every assumed date, and the Update Field note from section 4.
