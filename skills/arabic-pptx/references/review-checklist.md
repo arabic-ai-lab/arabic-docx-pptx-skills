@@ -2,7 +2,7 @@
 
 Step 5 of the skill. Render the deck, then check every slide image against the
 hard rules below, then the Arabic checks. Fix each hit at its source (generator
-or XML), regenerate, run `scripts/rtl_pass.py`, and render again.
+or XML), regenerate, run the RTL pass again, and render again.
 
 Adapted from the visual-review rubric of ppt-master (MIT, Hugo He).
 

@@ -1,8 +1,7 @@
 # OOXML for right-to-left text
 
-The RTL pass (step 4 of the skill) and the XML it writes. `scripts/rtl_pass.py`
-implements the rules below; this section is the specification for it, and the
-fallback when Python is not available.
+The RTL pass (step 4 of the skill) and the XML it writes. The rules below are
+the specification for the pass you write.
 
 ## RTL pass
 
@@ -36,7 +35,7 @@ paragraph that starts with punctuation (`. ، ؛ : ! ؟ …`) before its first
 letter; bidi control characters (U+200E, 200F, 202A–202E, 2066–2069) in the
 text; presentation-form letters (U+FB50–FDFF, FE70–FEFF).
 
-**Optional** (`--run-rtl`): each Arabic run also gets `<a:rtl val="1"/>` as the
+**Optional** (off by default): each Arabic run also gets `<a:rtl val="1"/>` as the
 last child of `<a:rPr>` before `<a:extLst>`, as ppt-master writes it. Not needed
 for the direction fixes above; verify in PowerPoint before relying on it.
 

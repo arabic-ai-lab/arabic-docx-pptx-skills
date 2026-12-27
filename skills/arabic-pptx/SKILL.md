@@ -33,15 +33,10 @@ halves, and both are required:
    options where the tool has them (pptxgenjs: `rtlMode: true, align: 'right',
    lang: 'ar-SA'` on each text call); the next step is the guarantee either way.
 
-4. **Run the RTL pass** on the generated file with the bundled script
-   (`pip install lxml` when the import fails):
-   `python3 <skill dir>/scripts/rtl_pass.py deck.pptx` writes `deck.rtl.pptx`.
-   It sets `rtl="1"`, right alignment, `lang="ar-SA"`, the complex-script font,
-   text-box column order and table direction on every Arabic paragraph, in
-   slides, layouts and masters, then re-reads its output. `--check` only reports;
-   `--keep-template` leaves layouts and masters alone; `--skip-tables` leaves
-   table direction alone. With no Python available, write the same pass by the
-   *RTL pass* section of `references/ooxml-rtl.md`. Resolve each warning by
+4. **Run the RTL pass** on the generated file. Read the *RTL pass* section of
+   `references/ooxml-rtl.md` in full, then write `<scratch>/pass.py` (lxml;
+   `pip install lxml` when the import fails) that applies every rule there,
+   writes a new `deck.rtl.pptx`, and re-reads it. Resolve each warning by
    retyping that string in logical order in the generator source, then
    regenerate.
    Done when the re-check reports 0 issues and 0 warnings.
@@ -52,8 +47,8 @@ halves, and both are required:
    Arabic checks).
    Done when every slide image has been viewed and every checklist row holds.
 
-To repair an existing Arabic deck, start at step 4 (run `--check` first to see
-what is wrong). Leave masters and layouts
+To repair an existing Arabic deck, start at step 4 (first run the pass read-only
+to see what is wrong). Leave masters and layouts
 untouched when they belong to a template that must stay as it is, and leave
 table direction alone when the columns were already reversed by hand.
 
@@ -97,11 +92,10 @@ reading order.
 
 ## References
 
-- `scripts/rtl_pass.py`: the RTL pass (step 4), run as a command.
-- `references/ooxml-rtl.md`: the rules the script applies and the exact XML it
-  writes. Read it when editing slide XML by hand (for example inside the
-  PowerPoint add-in), when no Python is available, or when a renderer still
-  shows a direction fault after the pass reports 0 issues.
+- `references/ooxml-rtl.md`: the rules of the RTL pass (step 4) and the exact
+  XML it writes. Also read it when editing slide XML by hand (for example
+  inside the PowerPoint add-in), or when a renderer still shows a direction
+  fault after the pass reports 0 issues.
 - `references/review-checklist.md`: the slide review (step 5).
 - `references/shapes-and-diagrams.md`: read when the deck needs shapes, a
   process flow, a timeline, an org chart, or the user asks for SmartArt.
