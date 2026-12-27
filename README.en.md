@@ -19,7 +19,7 @@ Category: Documents & Academic Writing.
 From the Claude plugin directory once listed, or in Claude Code:
 
 ```bash
-/plugin marketplace add EngDawood/arabic-docx-pptx-skills
+/plugin marketplace add arabic-ai-lab/arabic-docx-pptx-skills
 /plugin install arabic-docx-pptx@arabic-docx-pptx-skills
 ```
 
@@ -32,12 +32,12 @@ From the Claude plugin directory once listed, or in Claude Code:
 
 ## What the plugin runs
 
-- The plugin is instructions and reference text, plus one script: `skills/arabic-pptx/scripts/rtl_pass.py` sets the direction of a .pptx (needs Python and lxml; `--check` only reports). For .docx files, Claude writes a short Python program in its working folder that builds the file by the references, then runs it in the same working environment.
+- The plugin is instructions and reference text, plus two scripts: `skills/arabic-docx/scripts/md_to_docx_rtl.py` builds the Arabic Word file (needs `python-docx`), and `skills/arabic-pptx/scripts/rtl_pass.py` sets the direction of a .pptx (needs `lxml`; `--check` only reports). For an English Word file Claude writes the builder on each request.
 - When a library is missing, Claude installs `python-docx` or `lxml` from PyPI with pip.
 - To preview, it converts the file to PDF and images locally with LibreOffice and pdftoppm when they are present.
 - When converting a Claude Doc, it reads and exports the doc through the Claude Docs connector in your account.
 
-The programs Claude writes for these tasks make no network calls and send no data anywhere; they read your files and write the output in the same environment.
+The scripts, and the programs Claude writes for these tasks, make no network calls and send no data anywhere; they read your files and write the output in the same environment.
 
 ## Requirements
 

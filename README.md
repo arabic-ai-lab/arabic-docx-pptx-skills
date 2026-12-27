@@ -19,7 +19,7 @@
 من دليل Claude للبلوقنات بعد إدراجه، أو في Claude Code:
 
 ```bash
-/plugin marketplace add EngDawood/arabic-docx-pptx-skills
+/plugin marketplace add arabic-ai-lab/arabic-docx-pptx-skills
 /plugin install arabic-docx-pptx@arabic-docx-pptx-skills
 ```
 
@@ -32,12 +32,12 @@
 
 ## ماذا يشغّل البلوقن
 
-- البلوقن تعليمات ومراجع نصية، ومعه سكربت واحد: `skills/arabic-pptx/scripts/rtl_pass.py` يضبط اتجاه ملف pptx (يحتاج Python وlxml، ويقبل `--check` للفحص فقط). أما ملفات docx فيكتب Claude في كل مرة برنامج Python قصيرا في مجلد العمل يبنيها حسب المراجع، ثم يشغله في بيئة العمل نفسها.
+- البلوقن تعليمات ومراجع نصية، ومعه سكربتان: `skills/arabic-docx/scripts/md_to_docx_rtl.py` يبني ملف Word العربي (يحتاج `python-docx`)، و`skills/arabic-pptx/scripts/rtl_pass.py` يضبط اتجاه ملف pptx (يحتاج `lxml`، ويقبل `--check` للفحص فقط). ملف Word الإنجليزي يكتب Claude برنامجه عند كل طلب.
 - عند غياب المكتبات يثبّت Claude `python-docx` أو `lxml` عبر pip من PyPI.
 - للمعاينة يحوّل الملف إلى PDF وصور محليا بـ LibreOffice وpdftoppm إن وجدت.
 - عند التحويل من Claude Doc يقرأ المستند ويصدّره عبر موصل Claude Docs في حسابك.
 
-البرامج التي يكتبها Claude لهذه المهام لا تتصل بالإنترنت ولا ترسل أي بيانات إلى أي جهة؛ تقرأ ملفاتك وتكتب الملف الناتج في البيئة نفسها.
+السكربتات والبرامج التي يكتبها Claude لهذه المهام لا تتصل بالإنترنت ولا ترسل أي بيانات إلى أي جهة؛ تقرأ ملفاتك وتكتب الملف الناتج في البيئة نفسها.
 
 ## المتطلبات
 
