@@ -1,6 +1,8 @@
-# Arabic Word & PowerPoint (RTL)
+# Arabic Word & PowerPoint by Arabic AI Lab
 
 [العربية](README.md)
+
+An unofficial plugin by Arabic AI Lab, not made or endorsed by Microsoft.
 
 A Claude plugin that makes Arabic Word and PowerPoint files come out right-to-left and correct the first time: tables start on the right, a sentence's final period sits where it belongs, multi-level numbers such as 1.2 read in Arabic order, and the cover page and table of contents are built for you.
 

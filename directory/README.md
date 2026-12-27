@@ -1,6 +1,8 @@
-# Arabic Word & PowerPoint (RTL)
+# Arabic Word & PowerPoint by Arabic AI Lab
 
 [English](README.en.md)
+
+إضافة غير رسمية من Arabic AI Lab، وليست من Microsoft ولا بتأييد منها.
 
 بلوقن لـ Claude يجعل ملفات Word وPowerPoint العربية تخرج صحيحة الاتجاه من أول مرة: الجداول تبدأ من اليمين، ونقطة نهاية الجملة في مكانها، والترقيم مثل 1.2 يظهر بالترتيب العربي، والغلاف والفهرس جاهزان.
 
