@@ -7,12 +7,11 @@ homePlate, leftArrow, connectors), with the label inside the shape's own text
 body. They stay editable in PowerPoint and their text obeys the same
 `rtl="1"` rule as any paragraph; the RTL pass covers them.
 
-- pptxgenjs: `slide.addShape(pptx.ShapeType.roundRect, {...})`, or
-  `slide.addText(label, { shape: pptx.ShapeType.roundRect, rtlMode: true, ... })`
-  to carry the label in the shape.
-- python-pptx: `slide.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, ...)`, then
-  write to `shape.text_frame`.
-- PowerPoint add-in: `shapes.addGeometricShape(type, {left, top, width, height})`.
+- pptxgenjs: add a rounded-rectangle shape, or add a text box and give it a
+  shape type so the label sits inside the shape, with its RTL mode on.
+- python-pptx: add an auto shape of the rounded-rectangle type to the slide,
+  then write into its text frame.
+- PowerPoint add-in: add a geometric shape with its type, position and size.
 
 ## Direction of flow
 
