@@ -1,7 +1,7 @@
 {
   "name": "arabic-docx-pptx",
-  "version": "1.7.1",
-  "displayName": "Arabic Word & PowerPoint (RTL)",
+  "version": "1.7.2",
+  "displayName": "Arabic Word & PowerPoint by Dawood Saleh",
   "description": "Arabic right-to-left Word and PowerPoint files that open correct: Word reports in a Saudi thesis house style (cover, contents, equations, tables) from a Claude Doc or written directly, and Arabic decks with correct direction, punctuation and numbering.",
   "author": {
     "name": "Dawood Saleh",
