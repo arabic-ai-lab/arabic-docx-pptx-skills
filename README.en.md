@@ -46,3 +46,7 @@ Python 3 with `python-docx` (Word) and `lxml` (PowerPoint). LibreOffice is optio
 ## License
 
 MIT
+
+## Claude directory version
+
+`directory/` holds a version without scripts, which is the one submitted to the plugin directory. The repository root is the full version.
