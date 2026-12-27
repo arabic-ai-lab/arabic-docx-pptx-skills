@@ -1,12 +1,12 @@
 {
   "name": "arabic-docx-pptx",
   "version": "1.7.2",
-  "displayName": "Arabic Word & PowerPoint by Dawood Saleh",
+  "displayName": "Arabic Word & PowerPoint by Arabic AI Lab",
   "description": "Arabic right-to-left Word and PowerPoint files that open correct: Word reports in a Saudi thesis house style (cover, contents, equations, tables) from a Claude Doc or written directly, and Arabic decks with correct direction, punctuation and numbering.",
   "author": {
-    "name": "Dawood Saleh",
+    "name": "Arabic AI Lab",
     "email": "eng.dawoodsaleh@gmail.com",
-    "url": "https://github.com/EngDawood"
+    "url": "https://github.com/arabic-ai-lab"
   },
   "homepage": "https://github.com/arabic-ai-lab/arabic-docx-pptx-skills",
   "repository": "https://github.com/arabic-ai-lab/arabic-docx-pptx-skills",
